@@ -1,0 +1,14 @@
+name: BrewPR
+description: Run a BrewPR review on a GitHub-hosted Linux x64 runner
+inputs:
+  prompt:
+    description: Reservation dispatched by the BrewPR GitHub App
+    required: true
+  token:
+    description: The read-only job token
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: main.cjs
+  post: post.cjs
+  post-if: always()
